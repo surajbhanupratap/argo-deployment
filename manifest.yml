@@ -5,7 +5,7 @@ metadata:
 spec:
   containers:
     - name: todo-app
-      image: surajkushwaha321/todo-app:1
+      image: surajkushwaha321/todo-app:9a3a5ae8931e40a446b8e6a8ffec02a2656a9439
       ports:
         - containerPort: 80
 
