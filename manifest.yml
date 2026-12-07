@@ -1,11 +1,19 @@
-apiVersion: v1
-kind: Pod
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: todo-app
 spec:
-  containers:
-    - name: todo-app
-      image: surajkushwaha321/todo-app:9a3a5ae8931e40a446b8e6a8ffec02a2656a9439
-      ports:
-        - containerPort: 80
-
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-app
+  template:
+    metadata:
+      labels:
+        app: todo-app
+    spec:
+      containers:
+        - name: todo-app
+          image: surajkushwaha321/todo-app:9a3a5ae8931e40a446b8e6a8ffec02a2656a9439
+          ports:
+            - containerPort: 80
